@@ -1,0 +1,271 @@
+body{
+  overflow-x: hidden;
+}
+a{
+  padding-left:20px;
+}
+nav{
+  height: 4rem;
+  background-color: #b2bfc455;
+  margin-top: -8px;
+  display: flex;
+  align-items: center;
+  margin-left: -7px;
+  margin-right: -6.5px;
+  border: 1px solid black;
+}
+
+.three{
+  height: 80rem;
+  width: 100%;
+  /* background-color: #a51b1b; */
+  display: flex;
+}
+
+.left{
+  height: 110rem;
+  width: 22%;
+  /* background-color: #22c69d; */
+  /* padding-left: 50px; */
+}
+
+.right{
+  height: 110rem;
+  width: 78%;
+  /* background-color: #8bcf1e; */
+}
+
+.text{
+  padding-left: 70px;
+}
+
+#one{
+  display: flex;
+  position: relative;
+  left: -59px;
+}
+#two{
+  display: flex;
+  position: relative;
+  left: 75px;
+  top: -17px;
+}
+#three{
+  display: flex;
+  position: relative;
+  left: 230px;
+  top: -35px;
+}
+#four{
+  display: flex;
+  position: relative;
+  left: 355px;
+  top: -52px;
+}
+#five{
+  display: flex;
+  position: relative;
+  left: 32.5rem;
+  top: -72px;
+}
+#six{
+  display: flex;
+  position: relative;
+  left: 625px;
+  top: -90px;
+}
+#seven{
+  display: flex;
+  position: relative;
+  left: 845px;
+  top: -108px;
+}
+.img{
+  height: 30rem;
+  width: 100%;
+  background-color:rgba(245, 222, 179, 0.395);
+  margin-top: -85px;
+  padding-left: 10px;
+}
+.bath{
+  display: flex;
+}
+.ig{
+  height: 20rem;
+  width: 30rem;
+}
+
+.down{
+  display: flex;
+  height: 40rem;
+  width: 65.5rem;
+  background-color:rgba(245, 222, 179, 0.395);
+  position: absolute;
+  top: 67rem;
+  left: 19rem;
+}
+.g{
+  display: flex;
+  position: absolute;
+  top: 4rem;
+}
+
+.ba{
+  display: flex;
+  position: absolute;
+  top: 29.5rem;
+}
+
+.ha{
+  height: 15rem;
+  width: 65.5rem;
+  display: flex;
+  /* background-color: #831d1d; */
+  position: absolute;
+  top: 107.4rem;
+  left: 19rem;
+}
+
+.ni{
+  height: 20rem;
+  width: 100%;
+  /* background-color: #8e2222; */
+  display: flex;
+  position: absolute;
+  top: 122.5rem;
+  margin-left: -8px;
+  font-size: 22px;
+}
+
+
+
+/* footer */
+footer{
+  margin-top: -185px;
+  display: flex;
+  position: absolute;
+  top: 160rem;
+}
+.foot-panel1{
+  background-color:#37475a;
+  color: white;
+  height: 50px;
+  width: 100%;
+  display: flex;
+  position:absolute;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-top: -52px;
+  margin-left: -0.4rem;
+  padding-right: 0.4rem;
+}
+
+.foot-panel2{
+  background-color: #222f3d;
+  color: white;
+  height: 300px;
+  width: 90rem;
+  margin-left: -95px;
+  margin-bottom: 100px;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+ul{
+  margin-top: 2rem;
+}
+
+ul a{
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  color: #dddddd;
+}
+
+.foot-panel3{
+  background-color: #222f3d;
+  color: white;
+  border: 0.5px solid white;
+  height: 70px;
+  width: 100%;
+  left: -8px;
+  padding-right:0.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* display: flex; */
+  position: absolute;
+  top: 18.8rem;
+  /* padding-left: 15rem; */
+  /* margin-bottom: 50rem; */
+  
+}
+
+#up{
+  margin-left: -10rem;
+}
+
+#set{
+  height: 3rem;
+  width: 166.9rem;
+  display: flex;
+  position: absolute;
+  background-color: #222f3d;
+  color: aliceblue;
+  top: -4.3rem;
+  padding-top: 20px;
+  right: -0.1rem;
+  
+}
+
+.logo{
+  background-image: url("./assets/amazon_logo.png");
+  background-size: cover;
+  height: 50px;
+  width: 100px;
+  display: flex;
+  position: relative;
+  justify-content: center;
+  /* left: 1rem; */
+
+}
+
+.foot-panel4{
+  background-color: black;
+  color: white;
+  height: 80px;
+  font-size: 0.7rem;
+  text-align: center;
+  /* display: flex; */
+  /* display: flex; */
+  /* justify-content: start;
+  align-items: center;
+  flex-wrap: wrap; */
+
+}
+
+.pages{
+  padding-top: 25px;
+  display: flex;
+  position: absolute;
+  top: 23.3rem;
+  width: 100%;
+  height: 3rem;
+  color: #c3cfcf;
+  background-color: black;
+  margin-left: -84.5rem;
+  justify-content: center;
+  padding-left: 0.4rem;
+}
+
+.copyright{
+  text-align: center;
+  display: flex;
+  position: absolute;
+  top: 26rem;
+  color: #d3cfcf;
+  left: 34rem;
+  z-index: 2000;
+  /* background-color:black; */
+}

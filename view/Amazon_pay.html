@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Pay Clone</title>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: #f8f8f8;
+      overflow-x: hidden;
+    }
+
+   
+    .header {
+      background: #ffcb00;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      animation: slideDown 0.6s ease;
+    }
+
+   
+    @keyframes slideDown { from {transform: translateY(-100%);} to {transform: translateY(0);} }
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes bounce { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-8px);} }
+
+    .header img { height: 20px; vertical-align: middle; }
+
+    
+    .search-box { padding: 10px; animation: fadeIn 0.8s ease; }
+    .search-box input {
+      width: 100%; padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .search-box input:focus { border-color: #ff9900; transform: scale(1.02); }
+
+    
+    .cards { display: flex; justify-content: space-around; padding: 10px; background: #fff; }
+    .card {
+      text-align: center; flex: 1; margin: 5px;
+      padding: 15px; border-radius: 10px; border: 1px solid #eee;
+      font-size: 14px; background: #fafafa;
+      transition: 0.3s; cursor: pointer;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .card span { color: green; font-weight: bold; }
+
+  
+    .rewards {
+      background: #fff; margin: 10px; padding: 15px;
+      border-radius: 10px; animation: fadeIn 1s ease;
+    }
+    .reward-items { display: flex; justify-content: space-between; font-size: 14px; }
+    .reward-card {
+      width: 80px; height: 50px; background: orange;
+      border-radius: 8px; color: #fff; display: flex; justify-content: center; align-items: center;
+      transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer;
+    }
+    .reward-card.flip { transform: rotateY(180deg); }
+    .reward-front, .reward-back {
+      position: absolute; width: 100%; height: 100%;
+      display: flex; justify-content: center; align-items: center;
+      backface-visibility: hidden;
+    }
+    .reward-back { background: green; transform: rotateY(180deg); }
+
+    
+    .section {
+      background: #fff; margin: 10px; padding: 15px;
+      border-radius: 10px; animation: fadeIn 1s ease;
+    }
+    .section h3 { margin-bottom: 10px; }
+
+    .money-transfer, .services {
+      display: flex; justify-content: space-around; text-align: center;
+    }
+    .money-transfer div, .services div { flex: 1; cursor: pointer; transition: 0.3s; }
+    .money-transfer div:hover, .services div:hover { transform: scale(1.1); }
+    .money-transfer img, .services img { height: 35px; margin-bottom: 5px; }
+
+    
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      display: flex; justify-content: space-around;
+      background: #fff; padding: 10px 0; border-top: 1px solid #ccc;
+      animation: slideUp 0.6s ease;
+    }
+    @keyframes slideUp { from {transform: translateY(100%);} to {transform: translateY(0);} }
+    .bottom-nav div { text-align: center; font-size: 14px; cursor: pointer; }
+    .bottom-nav div:hover { color: #ff9900; transform: scale(1.1); }
+
+    
+    .popup {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); display: none;
+      justify-content: center; align-items: center;
+    }
+    .popup-content {
+      background: #fff; padding: 20px; border-radius: 12px;
+      width: 80%; text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+    .popup button { margin-top: 15px; padding: 8px 15px; border: none; background: #ff9900; color: #fff; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  
+  <div class="header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt=""> Pay
+  </div>
+
+  
+  <div class="search-box">
+    <input type="text" placeholder="Pay by name or phone number">
+  </div>
+
+  
+  <div class="cards">
+    <div class="card">Amazon Pay UPI <br><a href="#">Check Balance</a></div>
+    <div class="card">Amazon Pay Balance <br><span>₹0.00</span> | <a href="#">Set-up</a></div>
+  </div>
+
+  
+  <div class="rewards">
+    <h3>Your Rewards</h3>
+    <div class="reward-items">
+      <div class="reward-card" id="scratch">
+        <div class="reward-front">Scratch</div>
+        <div class="reward-back">₹20 🎉</div>
+      </div>
+      <div>Offers Collected <br> 8</div>
+      <div>Scratch Cards <br> 0</div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <h3>Money Transfer</h3>
+    <div class="money-transfer">
+      <div onclick="openScanner()"><img src="https://img.icons8.com/ios-filled/50/000000/qr-code.png"><p>Scan QR</p></div>
+      <div onclick="openPopup('Send Money')"><img src="https://img.icons8.com/ios-filled/50/000000/money-transfer.png"><p>Send Money</p></div>
+      <div onclick="openPopup('Self Transfer')"><img src="https://img.icons8.com/ios-filled/50/000000/repeat.png"><p>Self Transfer</p></div>
+      <div onclick="openPopup('Add Wallet')"><img src="https://img.icons8.com/ios-filled/50/000000/wallet.png"><p>Add to Wallet</p></div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <h3>Earn Rewards Every Time You Pay</h3>
+    <div class="services">
+      <div><img src="https://img.icons8.com/ios-filled/50/000000/smartphone.png"><p>Recharge</p></div>
+      <div><img src="https://img.icons8.com/ios-filled/50/000000/light-on.png"><p>Pay Bills</p></div>
+      <div><img src="https://img.icons8.com/ios-filled/50/000000/train.png"><p>Travel</p></div>
+       <div><img src="https://img.icons8.com/ios-filled/50/000000/gift.png"><p>Gift Cards</p></div>      
+        <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_Flight._CB616315948_.png"><p>Flight</p></div>
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_Bus._CB616315948_.png"><p>Pay Bus</p></div>
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_Train._CB616315951_.png"><p>Train</p></div>
+      </div>
+  </div>
+
+   <div class="section">
+    <h3>Bills Payment</h3>
+    <div class="services">
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_Elec._CB616315948_.png"><p>Electricity</p></div>
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_M_Postoaid._CB616315951_.png"><p>Mobile pospaid</p></div>
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_CC_Bill._CB616315951_.png"><p>Credit cart Bills</p></div>
+       <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_CC_Bill._CB616315951_.png"><p>Loan Repayment</p></div>      
+        <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_Laon_Rep._CB616315951_.png"><p>Lpg</p></div>
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_LPG._CB616315951_.png"><p>Insurance Premium</p></div>
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_Ins_Premium._CB616315948_.png"><p>Pipes Gas</p></div>
+      </div>
+  </div>
+  <div class="section">
+    <h3></h3>
+    <div class="services">
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_Water._CB616315951_.png"><p>Water Bills</p></div>
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_Landline._CB616315951_.png"><p>Landline</p></div>
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_M_Tax._CB616315951_.png"><p>Broadband</p></div>
+       <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_Braodband._CB616315948_.png"><p>Municiple box</p></div>      
+        <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_M_Tax._CB616315951_.png"><p>Cable Tv</p></div>
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_CableTV._CB616315948_.png"><p>Education Frees</p></div>
+      <div><img src="https://m.media-amazon.com/images/G/31/img22/Apay/Icons/APD_NewIcons/V1_Filledicons/icon_set_Pratima_Edu_fee._CB616315948_.png"><p>Metro Recharge</p></div>
+      </div>
+  </div>
+<img sec="https://m.media-amazon.com/images/G/31/img19/AmazonPay/Surbhi/2021/Sep/APDPC/PC_Dashboar_770x150_P2P_2._CB642078759_.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img19/AmazonPay/Surbhi/2021/Sep/APDPC/PC_Dashboar_770x150_Bills_2._CB642078759_.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img19/AmazonPay/Kartik/R2UC/Shopping/LPA/Revised/PC_Dashboard_770x150_LPA._CB647720738_.jpg">
+<img src="https://m.media-amazon.com/images/G/31/APAYMOVIE/APAYTRAVEL/Train_PC_Dashboar_770x150._CB616078946_.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img19/AmazonPay/Acko/May21/PC_Dashboar_770x150_02._CB666565828_.jpg">
+  <div class="bottom-nav">
+    <div>🏠 <br>Home</div>
+    <div>👤 <br>Account</div>
+    <div onclick="openScanner()">🔲 <br>Scan</div>
+    <div>📄 <br>Transactions</div>
+    <div>🎁 <br>Rewards</div>
+  </div>
+
+  
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2 id="popup-title"></h2>
+      <p>Feature in progress...</p>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+ 
+  <div class="popup" id="scanner">
+    <div class="popup-content">
+      <div id="reader" style="width:250px"></div>
+      <button onclick="closeScanner()">Close</button>
+    </div>
+  </div>
+
+<script>
+  
+  document.getElementById("scratch").addEventListener("click", function() {
+    this.classList.toggle("flip");
+  });
+
+ 
+  function openPopup(title) {
+    document.getElementById("popup-title").innerText = title;
+    document.getElementById("popup").style.display = "flex";
+  }
+  function closePopup() {
+    document.getElementById("popup").style.display = "none";
+  }
+
+  
+  let html5QrcodeScanner;
+  function openScanner() {
+    document.getElementById("scanner").style.display = "flex";
+    html5QrcodeScanner = new Html5Qrcode("reader");
+    html5QrcodeScanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: 200 },
+      qrCodeMessage => { alert("Scanned: " + qrCodeMessage); closeScanner(); }
+    );
+  }
+  function closeScanner() {
+    if (html5QrcodeScanner) html5QrcodeScanner.stop();
+    document.getElementById("scanner").style.display = "none";
+  }
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>

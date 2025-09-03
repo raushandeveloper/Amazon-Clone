@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Registration</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #e9f0ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      width: 800px;
+      min-height: 500px;
+      display: flex;
+      box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      transition: 0.5s;
+    }
+
+    /* Left Side Form */
+    .form-container {
+      width: 50%;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.5s ease-in-out;
+    }
+
+    .form-container h1 {
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .input-box {
+      position: relative;
+      margin: 15px 0;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 14px 40px 14px 15px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: #f2f2f2;
+      font-size: 16px;
+    }
+
+    .input-box i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #555;
+      font-size: 18px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background-color: #6f8ef6;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #5476f0;
+    }
+
+    .social-text {
+      margin: 15px 0;
+      text-align: center;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      transition: 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      border-color: #6f8ef6;
+      color: #6f8ef6;
+    }
+
+    /* Right Side Panel */
+    .blue-panel {
+      width: 50%;
+      background-color: #6f8ef6;
+      border-radius: 8px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.5s ease-in-out;
+     background-color: #6f8efb; /* Tumhara blue color */
+     border-top-left-radius: 60px;   /* Sirf top-left corner round */
+     border-bottom-left-radius: 60px; /* Sirf bottom-left corner round */
+     border-top-right-radius: 0;    /* Right side flat */
+     border-bottom-right-radius: 0;
+    }
+
+    .blue-panel h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .blue-panel p {
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .blue-panel button {
+      padding: 10px 30px;
+      border: none;
+      background: #fff;
+      color: #6f8ef6;
+      font-size: 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .blue-panel button:hover {
+      background: #5476f0;
+      color: white;
+    }
+
+    /* Animation */
+    .container.active .form-container {
+      transform: translateX(100%);
+    }
+
+    .container.active .blue-panel {
+      transform: translateX(-100%);
+    }
+
+    /* Success Message */
+    .success-msg {
+      color: green;
+      font-size: 16px;
+      margin-top: 10px;
+      text-align: center;
+      display: none;
+    }
+
+    /* Error Message */
+    .error-msg {
+      color: red;
+      font-size: 16px;
+      margin-top: 10px;
+      text-align: center;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        width: 90%;
+      }
+      .form-container, .blue-panel {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <!-- Registration / Login Form -->
+    <div class="form-container" id="form-container">
+      <h1 id="form-title">Registration</h1>
+      <div class="input-box">
+        <input type="text" id="username" placeholder="Username" required />
+        <i class="fa fa-user"></i>
+      </div>
+      <div class="input-box">
+        <input type="email" id="email" placeholder="Email" required />
+        <i class="fa fa-envelope"></i>
+      </div>
+      <div class="input-box">
+        <input type="password" id="password" placeholder="Password" required />
+        <i class="fa fa-lock"></i>
+      </div>
+      <button class="btn" id="submit-btn">Register</button>
+      <p class="success-msg" id="success-msg"></p>
+      <p class="error-msg" id="error-msg"></p>
+      <p class="social-text">or register with social platforms</p>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-google"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="blue-panel" id="blue-panel">
+      <h2 id="panel-title">Welcome Back!</h2>
+      <p id="panel-text">Already have an account? Login to stay connected.</p>
+      <button id="toggle-btn">Login</button>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('container');
+    const toggleBtn = document.getElementById('toggle-btn');
+    const formTitle = document.getElementById('form-title');
+    const panelTitle = document.getElementById('panel-title');
+    const panelText = document.getElementById('panel-text');
+    const submitBtn = document.getElementById('submit-btn');
+    const successMsg = document.getElementById('success-msg');
+    const errorMsg = document.getElementById('error-msg');
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+
+    let isLogin = false;
+
+    // Toggle between Login and Registration
+    toggleBtn.addEventListener('click', () => {
+      isLogin = !isLogin;
+      container.classList.toggle('active');
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+
+      if (isLogin) {
+        formTitle.textContent = "Login";
+        submitBtn.textContent = "Login";
+        panelTitle.textContent = "New Here?";
+        panelText.textContent = "Join us today and create your account!";
+        toggleBtn.textContent = "Register";
+        emailInput.style.display = "none"; // Email hide in login
+      } else {
+        formTitle.textContent = "Registration";
+        submitBtn.textContent = "Register";
+        panelTitle.textContent = "Welcome Back!";
+        panelText.textContent = "Already have an account? Login to stay connected.";
+        toggleBtn.textContent = "Login";
+        emailInput.style.display = "block"; // Email show in register
+      }
+    });
+
+    // Register or Login logic
+    submitBtn.addEventListener('click', () => {
+      const username = usernameInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+
+      if (!username || (!isLogin && !email) || !password) {
+        errorMsg.textContent = "Please fill all required fields!";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      if (isLogin) {
+        // Login logic
+        const storedUser = JSON.parse(localStorage.getItem(username));
+
+        if (storedUser && storedUser.password === password) {
+          successMsg.textContent = "Login Successful 🎉";
+          successMsg.style.display = "block";
+        } else {
+          errorMsg.textContent = "Invalid username or password!";
+          errorMsg.style.display = "block";
+        }
+      } else {
+        // Registration logic
+        if (localStorage.getItem(username)) {
+          errorMsg.textContent = "Username already exists!";
+          errorMsg.style.display = "block";
+          return;
+        }
+
+        const user = {
+          username,
+          email,
+          password
+        };
+
+        localStorage.setItem(username, JSON.stringify(user));
+
+        successMsg.textContent = "Registration Successful 🎉";
+        successMsg.style.display = "block";
+
+        usernameInput.value = "";
+        emailInput.value = "";
+        passwordInput.value = "";
+      }
+    });
+  </script>
+</body>
+</html>

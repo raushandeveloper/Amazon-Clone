@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smartphone Deals</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+
+   
+    header {
+      background: #131921;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header .logo {
+      font-size: 20px;
+      font-weight: bold;
+      flex: 1;
+    }
+    header input {
+      flex: 2;
+      min-width: 180px;
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+    }
+    header .menu {
+      flex: 1;
+      text-align: right;
+    }
+
+    .banner {
+      background: url('https://via.placeholder.com/1200x250/ff9900/fff?text=Festive+Deals+are+Coming') no-repeat center/cover;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      font-size: 28px;
+      font-weight: bold;
+      text-align: center;
+      padding: 20px;
+    }
+
+   
+    .categories {
+      display: flex;
+      overflow-x: auto;
+      padding: 15px;
+      background: white;
+    }
+    .categories div {
+      min-width: 120px;
+      margin-right: 10px;
+      text-align: center;
+      background: #f8f8f8;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .categories img {
+      width: 80px;
+      height: 80px;
+    }
+
+   
+    .promo {
+      background: #ffcc00;
+      text-align: center;
+      padding: 20px;
+      margin: 15px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    
+    .deals-header {
+      text-align: center;
+      font-size: 24px;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+   
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 15px;
+    }
+    .product-card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+    }
+    .product-card h3 {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+    .price {
+      color: #b12704;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-size: 14px;
+      margin-left: 5px;
+    }
+    .btn {
+      background: #ff9900;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #e68a00;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+      header input {
+        width: 90%;
+        margin: 10px 0;
+      }
+      header .menu {
+        text-align: center;
+      }
+
+      .banner {
+        font-size: 20px;
+        height: auto;
+        color:#131921
+      }
+
+      .categories div {
+        min-width: 90px;
+        font-size: 12px;
+      }
+
+      .product-card img {
+        height: 140px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .deals-header {
+        font-size: 18px;
+      }
+      .promo {
+        font-size: 14px;
+        padding: 15px;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <header>
+    <div class="logo">MyDeals</div>
+    <input type="text" placeholder="Search for mobiles, brands...">
+    <div class="menu">Login | Cart</div>
+  </header>
+
+  
+  <div class="banner">
+    Festive Sale is Coming 
+  </div>
+
+  
+  <div class="categories">
+    <div><img src="https://m.media-amazon.com/images/I/81sueO-H9mL._AC_UY218_.jpg" alt=""><p>OnePlus</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/71zg6RAa78L._AC_UY218_.jpg" alt=""><p>Samsung</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/71R6-3GIe2L._AC_UY218_.jpg" alt=""><p>Realme</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/61gGRaXQoGL.AC_UY218.jpg" alt=""><p>iQOO</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/71fsSg9xvvL.AC_UY218.jpg" alt=""><p>Redmi</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/71ze-N4mUuL.AC_UY218.jpg" alt=""><p>Vivo</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/71GGXkl-yPL.AC_UY218.jpg" alt=""><p>Mi</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/71SIo8NrZLL.AC_UY218.jpg" alt=""><p>Narzo</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/71+JazMDXhL.AC_UY218.jpg" alt=""><p>lava</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/51GSe9rxsoL.AC_UY218.jpg" alt=""><p>Nokia</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/71vkB1WIouL.AC_UY218.jpg" alt=""><p>Poco</p></div>
+    <div><img src="https://m.media-amazon.com/images/I/61Io5-ojWUL.AC_UY218.jpg" alt=""><p>Oneplus</p></div>
+  </div>
+
+  
+  <div class="promo">
+    Tell us your preferences & WIN exciting rewards!
+  </div>
+
+  
+  <div class="deals-header"> Top Deals of the Week </div>
+
+  
+  <div class="products">
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/51hAAMX6sBL.SX300_SY300_QL70_FMwebp.jpg" alt="">
+      <h3>Redmi 13 5G Prime</h3>
+      <div class="price">₹11,999 <span class="old-price">₹15,999</span></div>
+      <button class="btn">Buy Now</button>
+      <button class="btn">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71O5RK8qS3L.AC_UY218.jpg" alt="">
+      <h3>Realme Narzo 80 Lite</h3>
+      <div class="price">₹6,799 <span class="old-price">₹7,299</span></div>
+      <button class="btn">Buy Now</button>
+       <button class="btn">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/61WM6IDaBPL.AC_UY218.jpg" alt="">
+      <h3>iQOO Z10X</h3>
+      <div class="price">₹19,498 <span class="old-price">₹21,499</span></div>
+      <button class="btn">Buy Now</button>
+       <button class="btn">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/812-qrt9U3L.AC_UY218.jpg" alt="">
+      <h3>Samsung Galaxy A14</h3>
+      <div class="price">₹12,499 <span class="old-price">₹14,999</span></div>
+      <button class="btn">Buy Now</button>
+       <button class="btn">Add to cart</button>
+    </div>
+  </div>
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: #f2f2f2;
+      color: #333;
+    }
+
+    
+    header {
+      background: #232f3e;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    
+    .banner {
+      background: #6a0dad;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .categories {
+      display: flex;
+      overflow-x: auto;
+      background: #fff;
+      padding: 10px;
+      gap: 15px;
+      scroll-behavior: smooth;
+    }
+    .categories div {
+      flex: 0 0 auto;
+      text-align: center;
+      font-size: 14px;
+      background: #f2f2f2;
+      padding: 8px 15px;
+      border-radius: 20px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .categories div:hover {
+      background: #ddd;
+    }
+
+    
+    .brands {
+      background: #fff;
+      padding: 15px;
+      margin-top: 10px;
+      border-radius: 10px;
+    }
+    .brands h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .brands img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    
+    .deals-section {
+      padding: 15px;
+      background: #fff;
+      margin-top: 10px;
+    }
+    .deals-section h2 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    
+    .cards {
+      display: flex;
+      overflow-x: auto;
+      gap: 15px;
+      scroll-snap-type: x mandatory;
+    }
+    .card {
+      flex: 0 0 auto;
+      width: 160px;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      scroll-snap-align: start;
+    }
+    .card img {
+      max-width: 100px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+    .card h3 {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+    .card p {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+    .price {
+      font-weight: bold;
+      font-size: 15px;
+      color: #e53935;
+    }
+    .old-price {
+      text-decoration: line-through;
+      font-size: 13px;
+      color: #888;
+      margin-left: 5px;
+    }
+.h4{
+  border: 1px solid blue;
+  justify-content: center;
+  align-items: center;
+
+}
+    
+    @media (min-width: 768px) {
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        overflow: visible;
+      }
+    }
+    .see-all{
+      text-align: center;
+      font-size:16px;
+      font-weight: bold;
+      color: blue;
+      margin-top:20px;
+      cursor:pointer;
+      border-bottom:blue;
+      border:red;
+      justify-content: center;
+      align-items: center;
+      border-radius:10px;
+    }
+    .see-all:hover{
+      text-decoration:underline;
+    }
+  </style>
+
+
+  
+  <header>Shopping Deals</header>
+
+  <div class="banner">
+    <h2>Windows 11 - UP TO 45% OFF</h2>
+  </div>
+
+  
+  <div class="categories">
+    <div>Mobiles</div>
+    <div>Deals</div>
+    <div>Prime</div>
+    <div>Rewards</div>
+    <div>Fashion</div>
+    <div>Electronics</div>
+    <div>Travel</div>
+    <div>Movies</div>
+  </div>
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/16thJuly/Banner_1.gif" alt="">
+  
+  <div class="brands">
+    <h2>From your favourite brands</h2>
+    <img src="https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/BITAspinandwin/32_Survey.jpg" alt="OnePlus 13">
+  </div>
+
+  
+  <div class="deals-section">
+    <h2>Recommended Deals</h2>
+    <div class="cards">
+      
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/717Q2swzhBL.AC_UY218.jpg" alt="Galaxy M36">
+        <h3>Samsung Galaxy S24 Ultra 5G </h3>
+        <p> 5000mAh Battery</p>
+        <div class="price">₹97,999 <span class="old-price">₹1,34,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61Io5-ojWUL.AC_UY218.jpg" alt="OnePlus Nord CE5">
+        <h3>OnePlus Nord CE4 Lite 5G</h3>
+        <p>5500 mAh battery</p>
+        <div class="price">₹22,999 <span class="old-price">₹24,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61VuVU94RnL.AC_UY218.jpg" alt="iPhone 16">
+        <h3>iPhone 13</h3>
+        <p>Built for Apple Intelligence</p>
+        <div class="price">₹43,900 <span class="old-price">₹59,900</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/71VzgeSWDQL.AC_UY218.jpg" alt="Redmi 13 5G Prime">
+        <h3>Redmi 14 5G</h3>
+        <p>5110 MaH Battery</p>
+        <div class="price">₹16,999 <span class="old-price">₹21,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61ImCLk1sqL.AC_UY218.jpg" alt="iQOO Z10X">
+        <h3>iQOO Z10X  lite</h3>
+        <p>Dimensity 6300 5G Processor</p>
+        <div class="price">₹12,998 <span class="old-price">₹16,999</span></div>
+      </div>
+
+    </div>
+  </div>
+ <img src=" https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/realmepricesaug12/80_Lite_4g_1242x628.CB803738433.png" alt="mobiles">
+   <div class="deals-section">
+    
+    <div class="cards">
+      
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/17thJuly/Galaxy_M36__580x740_1.png" alt="Galaxy M36">
+        <h3>Galaxy M36 5G</h3>
+        <p>77mm sleek design</p>
+        <div class="price">₹17,499 <span class="old-price">₹18,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/OnePlus/CLP/2025/July/15thJuly/SAMSUNG_S24Ultra_106999_copy_1_copy_1_copy_1.png" alt="OnePlus Nord CE5">
+        <h3>OnePlus Nord CE5</h3>
+        <p>7100 mAh battery</p>
+        <div class="price">₹22,999 <span class="old-price">₹24,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/G/31/img24/Wireless/Madhav/AugART25/Apple/16e/iPhone_16_4.png" alt="iPhone 16">
+        <h3>iPhone 16</h3>
+        <p>Built for Apple Intelligence</p>
+        <div class="price">₹68,400 <span class="old-price">₹79,900</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/81CQZB2t52L.AC_UY218.jpg" alt="Redmi 13 5G Prime">
+        <h3>Redmi 13 5G Prime</h3>
+        <p>108MP Pro Camera</p>
+        <div class="price">₹11,999 <span class="old-price">₹19,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61WM6IDaBPL.AC_UL320.jpg" alt="iQOO Z10X">
+        <h3>iQOO Z10X</h3>
+        <p>Dimensity 7300 Processor</p>
+        <div class="price">₹12,999 <span class="old-price">₹18,999</span></div>
+      </div>
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61RBrScYUSL.SX679.jpg" alt="Nokia 2660 Flip 4G">
+        <h3>Nokia 2660 Flip 4G</h3>
+        <p>Dual Sim</p>
+        <div class="price">₹12,999 <span class="old-price">₹18,999</span></div>
+      </div>
+    </div>
+   </div>
+   <div class="deals-section">
+    <div class="cards">
+      
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/717Q2swzhBL.AC_UY218.jpg" alt="Galaxy M36">
+        <h3>Samsung Galaxy S24 Ultra 5G </h3>
+        <p> 5000mAh Battery</p>
+        <div class="price">₹97,999 <span class="old-price">₹1,34,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61Io5-ojWUL.AC_UY218.jpg" alt="OnePlus Nord CE5">
+        <h3>OnePlus Nord CE4 Lite 5G</h3>
+        <p>5500 mAh battery</p>
+        <div class="price">₹22,999 <span class="old-price">₹24,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61VuVU94RnL.AC_UY218.jpg" alt="iPhone 16">
+        <h3>iPhone 13</h3>
+        <p>Built for Apple Intelligence</p>
+        <div class="price">₹43,900 <span class="old-price">₹59,900</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/71VzgeSWDQL.AC_UY218.jpg" alt="Redmi 13 5G Prime">
+        <h3>Redmi 14 5G</h3>
+        <p>5110 MaH Battery</p>
+        <div class="price">₹16,999 <span class="old-price">₹21,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61ImCLk1sqL.AC_UY218.jpg" alt="iQOO Z10X">
+        <h3>iQOO Z10X  lite</h3>
+        <p>Dimensity 6300 5G Processor</p>
+        <div class="price">₹12,998 <span class="old-price">₹16,999</span></div>
+      </div>
+<div class="card">
+        <img src="https://m.media-amazon.com/images/I/71+JazMDXhL.AC_UY218.jpg" alt="iQOO Z10X">
+        <h3>Lava Bold N1 Pro</h3>
+        <p>5500 mAH Battery</p>
+        <div class="price">₹6,798 <span class="old-price">₹8,339</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- <img src="https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/c1f8a74b-fe70-4e80-882f-8a376f50c565.CR0,0,1200,628_SX405_CB1169409_QL70.jpg" alt="Mobile Phone" height="300" width="300"> -->
+<!-- <img src="https://m.media-amazon.com/images/I/711wsjBtWeL.AC_SX167_CB1169409_QL70.jpg" height="300" width="300">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/rohimak/Survey/BT.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/rohimak/Survey/SS.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/debarsh/Honor/X7c/Salegolive/D285035261_WLD_HONOR_X7c_5g_LL_slider_978x900.SS600_QL85_FMpng.png">
+
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/debarsh/Tecno/spark_go_5g/salegolive/D259838142_Latest-launches-new-temp_978x9001_live.SS600_QL85_FMpng.png">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/Mounika/lava/PlayUltra/IN_WLD_LAVA_Play_Ultra_2025_Latest-launches-new-temp_978x900_Tmrw.SS600_QL85.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Isha/Xiaomi/Redmi15Aug/D275968354_IN_WLD_Redmi15_New_Launch_slider_978x900.SS600_QL8i,5_FMpng.png">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/Mounika/Itel/Zeno20/D291260615_IN_WLD_iTel_Zeno20_New_Launch_2025_Latest-launches-new-temp_978x900.SS600_QL85_FMpng.png">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/rohimak/Vivo_V60_prebook/sale_slider.SS600_QL85.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/rohimak/LL_Slider_BAU/D273401202_Latest-launches-new-temp_978x900.SS600_QL85_FMpng.png">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/debarsh/Tecno/spark_go_5g/D259838142_Latest-launches-new-temp_978x900sparkgo5g.SS600_QL85_FMpng.png">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/rohimak/LL_Slider_BAU/D271119136_Vivo-X-Fold-5--New-Launch_new_978x900.SS600_QL85.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/debarsh/Honor/X7c/Salegolive/D285035261_WLD_HONOR_X7c_5g_LL_slider_978x900.SS600_QL85_FMpng.png"> -->
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/CatPage/Revamp2025/TDOW/AprRevamp/Top-deals_1_01.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/17thJuly/Galaxy_M36__580x740_1.png">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/OnePlus/CLP/2025/July/15thJuly/SAMSUNG_S24Ultra_106999_copy_1_copy_1_copy_1.png">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/jkknnet/iQoo/switchover/z10r/iQOO_Z10x_580x740_2.png">
+<img src="https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/realmepriceaug8/NARZO_80_Lite_580x740.png">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/20Aug/TDOW_OnePlus.png">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/Madhav/AugART25/Apple/16e/iPhone_16_4.png">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Isha/Xiaomi/Redmi15/8th/ne/Redmi_Prime.png">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/jkknnet/iQoo/switchover/z10r/iQOOZ10R_580x7401png.png">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Priya/S25/SAMSUNG_S25_Ultra.png">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Isha/Xiaomi/POCO_M6_Plus_5G_8.png">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/debarsh/Honor_X9c_5G_580x740.png">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/Mounika/Topdeals/LAVA_Storm_Lite_5G_3.png">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/MxPlayer/CLP_Ingress_MXPlayer.jpg">
+<!-- <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/CatPage/Revamp2025/AmazonStores/Revamp/Amazon-Stores_01.CB804355852.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/CatPage/Revamp2025/AmazonStores/Revamp/Amazon-Stores_02.CB804355852.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/CatPage/Revamp2025/AmazonStores/Revamp/Amazon-Stores_04.CB804355852.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/CatPage/Revamp2025/AmazonStores/Revamp/Amazon-Stores_06.CB804355852.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img24/Wireless/jkknnet/iQoo/switchover/WhatsApp_Image_2025-08-07_at_4.48.46_PM.CB803658130.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/CatPage/Revamp2025/AmazonStores/Revamp/Amazon-Stores_03.CB804355852.jpg">
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/CatPage/Revamp2025/AmazonStores/Revamp/Amazon-Stores_07.CB804355852.jpg"> -->
+<div>
+    <div class="cards">
+      
+  <div class="products">
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/51hAAMX6sBL.SX300_SY300_QL70_FMwebp.jpg" alt="">
+      <h3>Redmi 13 5G Prime</h3>
+      <div class="price">₹11,999 <span class="old-price">₹15,999</span></div>
+      
+    </div>
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71O5RK8qS3L.AC_UY218.jpg" alt="">
+      <h3>Realme Narzo 80 Lite</h3>
+      <div class="price">₹6,799 <span class="old-price">₹7,299</span></div>
+      
+    </div>
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/61WM6IDaBPL.AC_UY218.jpg" alt="">
+      <h3>iQOO Z10X</h3>
+      <div class="price">₹19,498 <span class="old-price">₹21,499</span></div>
+      
+    </div>
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/812-qrt9U3L.AC_UY218.jpg" alt="">
+      <h3>Samsung Galaxy A14</h3>
+
+      <div class="price">₹12,499 <span class="old-price">₹14,999</span></div>
+    </div>
+      <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/61HGhIw9m2L.AC_UY218.jpg" alt="">
+      <h3>Poco</h3>
+      <div class="price">₹7,600 <span class="old-price">₹10,999</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<img src="https://m.media-amazon.com/images/G/31/img23/Wireless/OnePlus/CLP/2025/July/15thJuly/Nord_CE5.CB788966062.png">
+<div class="cards">
+      
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/17thJuly/Galaxy_M36__580x740_1.png" alt="Galaxy M36">
+        <h3>Galaxy M36 5G</h3>
+        <p>77mm sleek design</p>
+        <div class="price">₹17,499 <span class="old-price">₹18,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/OnePlus/CLP/2025/July/15thJuly/SAMSUNG_S24Ultra_106999_copy_1_copy_1_copy_1.png" alt="OnePlus Nord CE5">
+        <h3>OnePlus Nord CE5</h3>
+        <p>7100 mAh battery</p>
+        <div class="price">₹22,999 <span class="old-price">₹24,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/G/31/img24/Wireless/Madhav/AugART25/Apple/16e/iPhone_16_4.png" alt="iPhone 16">
+        <h3>iPhone 16</h3>
+        <p>Built for Apple Intelligence</p>
+        <div class="price">₹68,400 <span class="old-price">₹79,900</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/81CQZB2t52L.AC_UY218.jpg" alt="Redmi 13 5G Prime">
+        <h3>Redmi 13 5G Prime</h3>
+        <p>108MP Pro Camera</p>
+        <div class="price">₹11,999 <span class="old-price">₹19,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61WM6IDaBPL.AC_UL320.jpg" alt="iQOO Z10X">
+        <h3>iQOO Z10X</h3>
+        <p>Dimensity 7300 Processor</p>
+        <div class="price">₹12,999 <span class="old-price">₹18,999</span></div>
+      </div>
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61RBrScYUSL.SX679.jpg" alt="Nokia 2660 Flip 4G">
+        <h3>Nokia 2660 Flip 4G</h3>
+        <p>Dual Sim</p>
+        <div class="price">₹12,999 <span class="old-price">₹18,999</span></div>
+      </div>
+    </div>
+   </div>
+   <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/rohimak/Survey/1242x450.jpg">
+   <!-- <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/17thJuly/M36_copy_1_1242x628.CB789070677.png">
+   <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Priya/Samsung/brandstore-revamp/m35_BS_18499.SS400_QL85_FMpng.png">
+   <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/FlipFold7/NEWLINK/fold_7_162999_1._SS400_QL85_FMpng.png">
+   <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Priya/A55/A55_7.SS400_QL85_FMpng.png">
+   <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Priya/Samsung/brandstore-revamp/M06_9499.SS400_QL85_FMpng.png">
+   <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/FlipFold7/NEWLINK/flip_7__97999_1._SS400_QL85_FMpng.png">
+   <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/BAU/8Aug/M05_NEW_580x800.SS400_QL85_FMpng.png">
+   <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/CLP/2025/tiles/Tile_03_01.SS400_QL85.jpg"> -->
+   <div class="deals-section">
+    <div class="cards">
+      
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/717Q2swzhBL.AC_UY218.jpg" alt="Galaxy M36">
+        <h3>Samsung Galaxy S24 Ultra 5G </h3>
+        <p> 5000mAh Battery</p>
+        <div class="price">₹97,999 <span class="old-price">₹1,34,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61Io5-ojWUL.AC_UY218.jpg" alt="OnePlus Nord CE5">
+        <h3>OnePlus Nord CE4 Lite 5G</h3>
+        <p>5500 mAh battery</p>
+        <div class="price">₹22,999 <span class="old-price">₹24,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61VuVU94RnL.AC_UY218.jpg" alt="iPhone 16">
+        <h3>iPhone 13</h3>
+        <p>Built for Apple Intelligence</p>
+        <div class="price">₹43,900 <span class="old-price">₹59,900</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/71VzgeSWDQL.AC_UY218.jpg" alt="Redmi 13 5G Prime">
+        <h3>Redmi 14 5G</h3>
+        <p>5110 MaH Battery</p>
+        <div class="price">₹16,999 <span class="old-price">₹21,999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61ImCLk1sqL.AC_UY218.jpg" alt="iQOO Z10X">
+        <h3>iQOO Z10X  lite</h3>
+        <p>Dimensity 6300 5G Processor</p>
+        <div class="price">₹12,998 <span class="old-price">₹16,999</span></div>
+      </div>
+<div class="card">
+        <img src="https://m.media-amazon.com/images/I/71+JazMDXhL.AC_UY218.jpg" alt="iQOO Z10X">
+        <h3>Lava Bold N1 Pro</h3>
+        <p>5500 mAH Battery</p>
+        <div class="price">₹6,798 <span class="old-price">₹8,339</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/OnePlus/CLP/2025/July/15thJuly/Nord_CE5.CB788966062.png">
+  <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/OnePlus/CLP/2025/July/15thJuly/Nord_5.SS400_QL85_FMpng.png">
+  <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/20Aug/OnePlus_13s_580x800_2.SS400_QL85_FMpng.png">
+  <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/20Aug/OP_13R_580x800_4.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/OnePlus/CLP/2025/8thAug/Nord_4_580x800.SS400_QL85_FMpng.png">
+   <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/20Aug/OP_13_copy.SS400_QL85_FMpng.png">
+  <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/OnePlus/CLP/2025/8thAug/Nord_CE4_580x800._SS400_QL85_FMpng.png">
+  <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/OnePlus/CLP/2025/8thAug/Nord_CE4_Lite_580x800.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/CLP/2025/tiles/Tile_03_011_1.SS400_QL85_FMpng.png"> 
+    <img src="https://m.media-amazon.com/images/G/31/img24/Wireless/jkknnet/iQoo/switchover/iQOO_Neo_10_1242x628.CB803604841.png">
+    <img src="https://m.media-amazon.com/images/G/31/img24/Wireless/jkknnet/iQoo/switchover/Z10_Lite_580x800.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img24/Wireless/jkknnet/iQoo/switchover/z10r/Neo_10R.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img24/Wireless/jkknnet/iQoo/switchover/z10r/z10R_80x800.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img24/Wireless/jkknnet/iQoo/switchover/z10r/Z10x_580x800.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img24/Wireless/jkknnet/iQoo/switchover/z10r/z10_580x800_2.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img24/Wireless/jkknnet/iQoo/switchover/13_5G_580x800.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/CLP/2025/tiles/Tile_03_01.SS400_QL85.jpg">
+    <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Isha/Xiaomi/Redmi15/8th/ne/Redmi_13_1.CB803666904.png"> 
+    <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Isha/Xiaomi/Redmi15/8th/ne/REdmi_A4_13.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Isha/Xiaomi/Redmi15/8th/ne/Xi_civi_14_5.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Isha/BD/BDs/1/Redmi_Note_14_3.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/Isha/Xiaomi/Salegolive/Redmi_14C_5G_1.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/CLP/2025/tiles/Tile_03_011_1.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/realmepricesaug12/80_Lite_4g_1242x628.CB803738433.png">
+    <img src="https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/realmepriceaug8/80_Lite_580x800.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/realmepricesaug12/80_pro_580x800.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/realmepricesaug12/80x_v2_580x800.SS400_QL85_FMpng.png"> 
+    <img src="https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/realmepricesaug12/GT7_Pro_IBD_580x800.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/realmepricesaug12/GT7_copy_1_580x800.SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/realmepricesaug12/GT7T_copy_1_580x800._SS400_QL85_FMpng.png">
+    <img src="https://m.media-amazon.com/images/G/31/img23/Wireless/nbshagun/CLP/2025/tiles/Tile_03_01.SS400_QL85.jpg">
+    <img src="https://m.media-amazon.com/images/G/31/img21/Wireless/vinambia/realmepricesaug12/80_Lite_4g_1242x628.CB803738433.png"> -->
+<h3>1-12 of over 70,000 results for Mobiles & Accessories</h3>
+    <img src="https://m.media-amazon.com/images/I/81T3olLXpUL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61WM6IDaBPL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61WM6IDaBPL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61IOl0PvbFL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61Io5-ojWUL.AC_UL320.jpg"> 
+    <img src="https://m.media-amazon.com/images/I/512UVkoMMEL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61IOl0PvbFL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61sU81AK8XL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/81BGKLI+cWL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/7180ZAZmERL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61dau6iyMoL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/613RKG4NCgL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/21rFLTV3tML.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/51VHkpeQx2L.AC_UL320.jpg">
+     <img src="https://m.media-amazon.com/images/I/616jdfyhw8L.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61ImCLk1sqL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61W8xeZTwxL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/718HzJbvY1L.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61zGcS769ML.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/61TAAu1LrqL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/41GWVXzwi4L.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/3132jEAPvOL.AC_UL320.jpg">
+    <img src="https://m.media-amazon.com/images/I/71MhtZF5NWL.AC_UL320.jpg">
+     <h2>1-12 of over 70,000 results for Mobiles & Accessories</h2>
+<div class="products">
+
+ 
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/81T3olLXpUL.AC_UL320.jpg" alt="Samsung Galaxy M05">
+    <div class="title">Samsung Galaxy M05 (Mint Green, 4GB RAM, 64GB Storage)</div>
+    <div class="features">50MP Dual Camera | Bigger 6.7" HD+ Display | 5000mAh Battery | 25W Fast Charging</div>
+    <div class="price">₹6,499    <span class="mrp">₹9,999</span> <span class="offer">(35% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag">Best Seller</div>
+  </div>
+
+ 
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/61WM6IDaBPL.AC_UL320.jpg" alt="iQOO Z10R 5G">
+    <div class="title">iQOO Z10R 5G (Aquamarine, 8GB RAM, 128GB Storage)</div>
+    <div class="features">32MP 4K Selfie Camera | Quad-Curved AMOLED Display | Dimensity 7400 Processor</div>
+    <div class="price">₹19,498    <span class="mrp">₹23,499</span> <span class="offer">(17% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag" style="background:red;">Limited time deal</div>
+  </div>
+
+<div class="card">
+    <img src="https://m.media-amazon.com/images/I/61WM6IDaBPL.AC_UL320.jpg" alt="iQOO Z10R 5G">
+    <div class="title">iQOO Z10R 5G (Aquamarine, 8GB RAM, 256GB Storage)</div>
+    <div class="features">32MP 4K Selfie Camera | Quad-Curved AMOLED Display | Dimensity 7400 Processor</div>
+    <div class="price">₹21,498   <span class="mrp">₹24,999</span> <span class="offer">(14% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag" style="background:red;">Limited time deal</div>
+  </div>
+
+<div class="card">
+    <img src="https://m.media-amazon.com/images/I/61IOl0PvbFL.AC_UL320.jpg" alt="iQOO Z10R 5G">
+    <div class="title">iQOO Z10R 5G (Moonstone, 8GB RAM, 128GB Storage)</div>
+    <div class="features">32MP 4K Selfie Camera | Quad-Curved AMOLED Display | Dimensity 7400 Processor</div>
+    <div class="price">₹19,498    <span class="mrp">₹23,499</span> <span class="offer">(17% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag" style="background:red;">Limited time deal</div>
+  </div>
+<div class="card">
+    <img src="https://m.media-amazon.com/images/I/61Io5-ojWUL.AC_UL320.jpg" alt="OnePlus Nord CE4 Lite 5G (Super Silver, 8GB RAM, 128GB Storage)">
+    <div class="title">OnePlus Nord CE4 Lite 5G (Super Silver, 8GB RAM, 128GB Storage)</div>
+    <div class="features">Lifetime Display Warranty | 5500 mAh Battery, 80W SUPERVOOC and Reverse Charging | 50MP Camera with OIS | 120Hz AMOLED Display</div>
+    <div class="price">₹16,999     <span class="mrp">₹19,999</span> <span class="offer">(15% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag" style="background:red;">Limited time deal</div>
+  </div>
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/512UVkoMMEL.AC_UL320.jpg" alt="">
+    <div class="title">Samsung Original 25W Type-C Travel Adaptor Without Cable, White</div>
+    <div class="features">4.4 out of *****^ 42,523
+20K+ bought in past month</div>
+
+    <div class="price">₹999    <span class="mrp">₹1,699</span> <span class="offer">(15% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag" style="background:red;">Limited time deal</div>
+  </div>
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/61sU81AK8XL.AC_UL320.jpg" alt="">
+    <div class="title">iQOO Z10x 5G (Ultramarine, 6GB RAM, 128GB Storage) </div>
+    <div class="features">6500 mAh Large Capacity Battery | Dimensity 7300 Processor | Military-Grade Durability</div>
+    <div class="price">₹13,498    <span class="mrp">₹17,499</span> <span class="offer">(15% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag" style="background:red;">Limited time deal</div>
+  </div>
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/81BGKLI+cWL.AC_UL320.jpg" alt="">
+    <div class="title">Redmi A4 5G (Sparkle Purple, 4GB RAM, 64GB Storage) </div>
+    <div class="features"> Global Debut SD 4s Gen 2 | Segment Largest 6.88in 120Hz | 50MP Dual Camera | 18W Fast Charging</div>
+    <div class="price">₹7,498    <span class="mrp">₹10,999</span> <span class="offer">(27% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag" style="background:red;">Limited time deal</div>
+  </div>
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/7180ZAZmERL.AC_UL320.jpg" alt="">
+    <div class="title">SanDisk Ultra 64GB microSDXC UHS-I, 140MB/s R, Memory Card, 10 Y Warranty, for Smartphones
+</div>
+    <div class="features">4.4 out of *****^ 57,665 </div>
+    <div class="price">₹599     <span class="mrp">₹999</span> <span class="offer">(39% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag" style="background:red;">Limited time deal</div>
+  </div>
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/61sU81AK8XL.SX679.jpg" alt="">
+    <div class="title">iQOO Z10x 5G (Moonstone, 6GB RAM, 128GB Storage) </div>
+    <div class="features">6500 mAh Large Capacity Battery | Dimensity 7300 Processor | Military-Grade Durability</div>
+    <div class="price">₹13,498      <span class="mrp">₹17,499</span> <span class="offer">(15% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag" style="background:red;">Limited time deal</div>
+  </div>
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/61dau6iyMoL.AC_UL320.jpg" alt="">
+    <div class="title">iQOO Z10x 5G (Titanium, 6GB RAM, 128GB Storage) </div>
+    <div class="features">6500 mAh Large Capacity Battery | Dimensity 7300 Processor | Military-Grade Durability</div>
+    <div class="price">₹13,498    <span class="mrp">₹17,499</span> <span class="offer">(15% off)</span></div>
+    <div class="delivery">FREE delivery Tue, 26 Aug</div>
+    <div class="tag" style="background:red;">Limited time deal</div>
+  </div>
+</div>
+    <div class="see-all">See all results</div>
+    <h2>Buy mobile phones online at the best prices in India from Amazon.in.</h2>
+    <p>Welcome to Amazon. in, your electronics store for essentially just mobile phones and the newest additions at discounted rates. Whether you want the newest innovation, an affordable gadget, or the best mobile phones contract, Amazon. in has you covered. Being one of the prominent markets that deals with the mobile phones of various brands, you get the best model which fits your pocket and requirements.</p>
+    <h2>Choosing A Smartphone as Per Operating System</h2>
+    <p>When it comes to selecting a smartphone, the operating system that your phone is running, can be extremely important when it comes to its outcome. At Amazon. in, you can find a wide range of mobile phones equipped with the most popular operating systems: in, you can find a wide range of mobile phones equipped with the most popular operating systems:</p>
+    <h2>Android Mobile Phones</h2>
+    <p>Android is very flexible, and customizable and has a chance to choose the desired applications. Companies such as Samsung, Xiaomi, OnePlus, etc., have Android phones with quality and the best new specs in the market.</p>
+    <h2>Explore Our Top Mobile Phone Brands</h2>
+    <p>At Amazon. In this context, we encompass the largest stock of mobile phones from the globally renowned manufacturing companies.
+Here are some of the top brands you can find:</p>
+    <h4>Samsung Mobile</h4>
+    <p>Dealing exclusively in innovation and possessing some of the most advanced technologies, Samsung mobile phones are preferred by people who are into technology. Samsung has devices ranging from a basic smartphone to its highest class, the most recent series of the Galaxy series</p>
+    <h4>Xiaomi Mobile</h4>
+    <p>Xiaomi has been producing good quality cell phones that are pocket friendly. Sometimes it is seen that these mobile phones have catchy specifications and have excellent build quality and if you are highly particular about price then Xiaomi mobile phones can be a perfect choice.</p>
+    <h4>OnePlus Mobile</h4>
+    <p>This has made OnePlus popular since it is used to selling phones with all the features of high-end phones for mid-range prices. Controlling the architecture of design and performance, OnePlus mobile has been going with the model better suited for those, who want to have the premium opportunity with the economical price mark.</p>
+    <h4>Realme Mobile</h4>
+    <p>Although, Realme is another brand that also offers most of its products at an affordable price. Realme has various devices for every category; there is a device from the basic level to the advanced one.</p>
+    <h2>Compare and Choose the Best Mobile Phones Online</h2>
+    <p>This is so because there is an approximate of the outcome market of mobile phones, and thus picking the right one can be quite challenging. Here are some tips to help you make an informed decision:
+Here are some tips to help you make an informed decision:</p>
+     <h2>Determine Your Budget</h2>
+    <p>Again, you are advised to set a budget before you begin to search. Amazon. in also deals in mobile phones and has a variety of phones in different classes; entry level phones and gadgets that are considered as the high-end. Mobile phones are categorized by their prices and if you are looking for the mobile phone that is under 20000, you will be spoilt for choices.</p>
+     <h2>Identify Your Needs</h2>
+    <p>Jointly, think about what hand features are going to be the most useful to you. Do you prefer a resolution of camera, long lasting battery or humongous space for storage for your phone? Eliminate choices to make them manageable by focusing on your requirements.</p>
+     <h2>Check for Deals</h2>
+    <p>Do not forget about the best offer for mobile phones on sale at Amazon. in. Also, check for the promotional prices, coupons, and attractive packages that can be useful in reducing cost.</p>
+    <h2>FAQs - Mobile Phones</h2>
+    <h4>Which are the best mobile phone brands available in India?</h4>
+    <p>The list of the top mobile Phone brands found in India is comprised of Samsung, Apple, Xiaomi, OnePlus, and Realme. Every brand is represented by a set of models that may differ in features and prices to correspond with the customers’ requirements and capacities.</p>
+    <h4>What is the minimum RAM capacity needed for a Mobile phone?</h4>
+    <p>However, for a smooth run in terms of efficiency of the mobile phone when being used by the end user, it is advisable to go for a mobile phone with RAM of not less than 4GB. RAM size of at least 6GB or 8GB is recommended for those who often use many programs and processes at the same time.</p>
+    <h4>What are the different display options available on Mobile phone?</h4>
+    <p>Regarding the outer screen protection, mobile phones come in different kinds of screens like LCD, OLED, and AMOLED displays. In most cases OLED and AMOLED displays are found to be superior in terms of color reproduction and contrast than the LCD display devices.</p>
+    <h4>What are the best display resolutions available on Mobile phone?</h4>
+    <p>The display resolutions that are best suited for the mobile phones are the Full HD or 1080p, Quad HD or 1440p, as well as the 4k Ultra HD. HD displays yield clearer pictures, and this means that your overall experience in viewing is going to be much better.</p>
+    
+<div style="text-align:center; padding:10px; background:#f3f3f3;">
+  <a href="#footer" style="text-decoration:none; font-weight:bold;">Back to Footer ⬇</a>
+</div>
+
+
+<footer id="footer" style="background-color:#232f3e; color:white; padding:40px 20px; font-family:Arial, sans-serif;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; max-width:1200px; margin:auto;">
+    
+   
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h4>Get to Know Us</h4>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="#" style="color:white;">About Amazon</a></li>
+        <li><a href="#" style="color:white;">Careers</a></li>
+        <li><a href="#" style="color:white;">Press Releases</a></li>
+        <li><a href="#" style="color:white;">Amazon Science</a></li>
+      </ul>
+    </div>
+
+    
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h4>Connect with Us</h4>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="#" style="color:white;">Facebook</a></li>
+        <li><a href="#" style="color:white;">Twitter</a></li>
+        <li><a href="#" style="color:white;">Instagram</a></li>
+      </ul>
+    </div>
+
+    
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h4>Make Money with Us</h4>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="#" style="color:white;">Sell on Amazon</a></li>
+        <li><a href="#" style="color:white;">Sell under Amazon Accelerator</a></li>
+        <li><a href="#" style="color:white;">Protect and Build Your Brand</a></li>
+        <li><a href="#" style="color:white;">Amazon Global Selling</a></li>
+        <li><a href="#" style="color:white;">Supply to Amazon</a></li>
+        <li><a href="#" style="color:white;">Become an Affiliate</a></li>
+        <li><a href="#" style="color:white;">Fulfilment by Amazon</a></li>
+        <li><a href="#" style="color:white;">Advertise Your Products</a></li>
+        <li><a href="#" style="color:white;">Amazon Pay on Merchants</a></li>
+      </ul>
+    </div>
+
+   
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h4>Let Us Help You</h4>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="#" style="color:white;">Your Account</a></li>
+        <li><a href="#" style="color:white;">Returns Centre</a></li>
+        <li><a href="#" style="color:white;">Recalls and Product Safety Alerts</a></li>
+        <li><a href="#" style="color:white;">100% Purchase Protection</a></li>
+        <li><a href="#" style="color:white;">Amazon App Download</a></li>
+        <li><a href="#" style="color:white;">Help</a></li>
+      </ul>
+    </div>
+
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h4>Amazon Services</h4>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="#" style="color:white;">AbeBooks – Books, art & collectibles</a></li>
+        <li><a href="#" style="color:white;">Amazon Web Services – Scalable Cloud Computing</a></li>
+        <li><a href="#" style="color:white;">Audible – Download Audio Books</a></li>
+        <li><a href="#" style="color:white;">IMDb – Movies, TV & Celebrities</a></li>
+        <li><a href="#" style="color:white;">Shopbop – Designer Fashion Brands</a></li>
+        <li><a href="#" style="color:white;">Amazon Business – Everything For Your Business</a></li>
+        <li><a href="#" style="color:white;">Prime Now – 2-Hour Delivery</a></li>
+        <li><a href="#" style="color:white;">Amazon Prime Music – 100M songs, 15M podcasts</a></li>
+      </ul>
+    </div>
+  </div>
+
+ 
+  <div style="text-align:center; margin-top:30px;">
+    <p> English — India</p>
+    <ul style="list-style:none; padding:0;">
+      <li><a href="#" style="color:white;">Conditions of Use & Sale</a></li>
+      <li><a href="#" style="color:white;">Privacy Notice</a></li>
+      <li><a href="#" style="color:white;">Interest-Based Ads</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>

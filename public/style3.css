@@ -1,0 +1,355 @@
+.first{
+  /* border: 2px solid yellow; */
+  justify-content: center;
+  width: 69%;
+  border: 2.1px solid #f5a623;     
+   /* Orange border */
+  border-radius: 6px;         /* Rounded corners */
+  background-color: #fff;     /* White background */
+  padding: 18px 16px;  
+  border-left: 15px solid #f5a623;
+  font-weight: 500;
+  margin-left: 13.5%;
+  margin-top: 6%;
+}
+
+#below{
+  padding-left: 25px;
+}
+
+#second{
+  margin-top: 2%;
+}
+
+nav{
+  height: 75px;
+  width: 100%;
+  background-color: #c3ddad64;
+  margin-top: -0.55%;
+  margin-left: -7px;
+  margin-right: 50%;
+  display: flex;
+  position:sticky;
+}
+
+nav img{
+  padding-top: -50px;
+  padding-left: 40px;
+}
+
+.customer{
+  margin-left: 975px;
+  margin-top: 28px;
+  height: 50px;
+  width: 170px;
+  /* background-color: #a41b1b; */
+  text-align: center;
+  font-weight: 900;
+}
+
+#h{
+  margin-left: 13.5%;
+  margin-top: 30px;
+}
+
+hr.dotted {
+  border: none;
+  border-top: 3px double #f5a623;
+}
+
+hr.su{
+  border: none;
+  border-top: 3px dotted rgba(76, 221, 170, 0.42);
+}
+
+    .search-container {
+      width: 97%;
+      display: flex;
+      flex-direction: column;
+      
+    }
+
+    .label-text {
+      font-size: 18px;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 8px;
+    }
+
+    /* Input box container */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Search icon */
+    .search-box img {
+      position: absolute;
+      left: 12px;
+      width: 20px;
+      height: 20px;
+      pointer-events: none; /* Icon won't block typing */
+      opacity: 0.7;
+    }
+
+    /* Input field styling */
+    .search-box input {
+      width: 100%;
+      padding: 10px 15px 10px 40px; /* Extra left padding for icon */
+      border: 1px solid #b8b8b8;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    #IM{
+      margin-left: 175px;
+    }
+    /* When clicked, highlight border */
+    .search-box input:focus {
+      border-color: #0078d7; /* Blue highlight */
+      box-shadow: 0 0 4px rgba(0, 120, 215, 0.4);
+    }
+
+input{
+  width: 900px;
+  height: 30px;
+  margin-left: 13.5%;
+}
+
+.sl{
+  margin-left: 13.3%;
+}
+
+.total{
+  height: 35rem;
+  width: 70rem;
+  /* background-color: #ca1c1c; */
+  margin-left: 11.2rem;
+  border: 1px solid black;
+  border-radius: 5px;
+  display: flex;
+
+}
+
+.left{
+  height: 100%;
+  width:30%;
+  background-color: rgba(245, 222, 179, 0.203);
+  border: 1px solid black;
+  padding-left: 20px;
+}
+
+.mid{
+  height: 100%;
+  width:30%;
+  /* background-color: #e55a5a; */
+  border: 1px solid black;
+  padding-left: 20px;
+  background-color:whitesmoke;
+}
+.right{
+  height: 100%;
+  width:40%;
+  /* background-color: #3e9829; */
+  border: 1px solid black;
+  padding-left: 20px;
+}
+#topic{
+  font-size: 20px;
+  color: #557189b1;
+  font-weight: bold;
+}
+#sec{
+  color: #08668bbc;
+}
+
+.box{
+ height: 30rem;
+ width: 70rem;
+ /* background-color: #cd3131; */
+ margin-left:11.5rem;
+ display: flex;
+ position: relative;
+ justify-content: space-between;
+}
+.p{
+ margin-left: 10rem;
+ margin-top: -6.5rem;
+}
+.r{
+ margin-left: 8rem;
+ margin-top: -4.5rem;
+}
+.q{
+ margin-left: 8rem;
+ margin-top: -6rem;
+}
+.s{
+ margin-left: 12rem;
+ margin-top: -10.5rem;
+}
+.t{
+ margin-left: 8rem;
+ margin-top: -7rem;
+}
+.u{
+ margin-left: 8rem;
+ margin-top: -6.2rem;
+}
+.v{
+ margin-left: 10rem;
+ margin-top: -9rem;
+}
+.one{
+  height: 8rem;
+  width: 22rem;
+  /* background-color: black; */
+  border-radius: 5px;
+  border: 1px solid black;
+ 
+}
+.two{
+  height: 8rem;
+  width: 22rem;
+  /* background-color: rgb(65, 156, 53); */
+  border-radius: 5px;
+  border: 1px solid black;
+}
+.three{
+  height: 8rem;
+  width: 22rem;
+  /* background-color: black; */
+  border-radius: 5px;
+  border: 1px solid black;
+  
+}
+
+.four{
+  height: 8rem;
+  width: 22rem;
+  /* background-color: black; */
+  border-radius: 5px;
+  position: absolute;
+  top: 10rem;
+  border: 1px solid black;
+}
+.five{
+  height: 8rem;
+  width: 22rem;
+  /* background-color: rgb(65, 156, 53); */
+  border-radius: 5px;
+  position: absolute;
+  top: 10rem;
+  left: 24rem;
+  border: 1px solid black;
+}
+.six{
+  height: 8rem;
+  width: 22rem;
+  /* background-color: black; */
+  border-radius: 5px;
+  position: absolute;
+  top: 10rem;
+  left: 48rem;
+  border: 1px solid black;
+}
+.seven{
+  height: 10rem;
+  width: 22rem;
+  /* background-color: black; */
+  border-radius: 5px;
+  position: absolute;
+  top: 20rem;
+  border: 1px solid black;
+}
+
+
+
+
+/* footer */
+footer{
+  margin-top: -11rem;
+  margin-left: -10px;
+  margin-right: -10px;
+
+}
+.foot-panel1{
+  background-color:#37475a;
+  color: white;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.85rem;
+  position: relative;
+  bottom: -200px;
+}
+#set{
+  text-decoration: none; /* underline hatata hai */
+  color: rgba(0, 0, 0, 0.837);    
+}
+
+.foot-panel2{
+  background-color: #222f3d;
+  color: white;
+  height: 300px;
+  display: flex;
+  justify-content: space-evenly;
+  position: relative;
+  bottom: -200px;
+}
+
+ul{
+  margin-top: 2rem;
+}
+
+ul a{
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  color: #dddddd;
+}
+
+.foot-panel3{
+  background-color: #222f3d;
+  color: white;
+  border: 0.5px solid white;
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  bottom: -200px;
+}
+
+.logo{
+  background-image: url("./assets/amazon_logo.png");
+  background-size: cover;
+  height: 50px;
+  width: 100px;
+}
+
+.foot-panel4{
+  background-color: #0f1111;
+  color: white;
+  height: 80px;
+  font-size: 0.7rem;
+  text-align: center;
+  /* display: flex; */
+  /* justify-content: start;
+  align-items: center;
+  flex-wrap: wrap; */
+  position: relative;
+  bottom: -200px;
+
+}
+
+.pages{
+  padding-top: 25px;
+}
+
+.copyright{
+  text-align: center;
+}
